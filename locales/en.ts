@@ -21,10 +21,17 @@ const en = {
   },
   collection: {
     empty: "Your collection is empty",
+    noResults: "No items match your search",
+    searchOpen: "Search your list",
+    searchLabel: "Search your list",
+    searchPlaceholder: "Search title, notes, store, format...",
+    searchClose: "Clear search",
+    searchPlaceholderMobile: "Search My Collection",
     title: "My Collection",
   },
   wishlist: {
     movedToCollection: "Moved to your Collection",
+    searchPlaceholderMobile: "Search My Wishlist",
     title: "My Wishlist",
   },
   savedMediaDetails: {

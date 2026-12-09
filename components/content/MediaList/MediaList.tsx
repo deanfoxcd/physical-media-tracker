@@ -20,6 +20,8 @@ import { SavedMedia, SavedMediaUpdates } from "@/types/media";
 import { useMemo, useState } from "react";
 import { SortOption } from "@/types/sort";
 import { sortSavedMedia } from "@/lib/sortMedia";
+import { searchSavedMedia } from "@/lib/searchMedia";
+import { CollectionSearch } from "../CollectionSearch/CollectionSearch";
 import { SORT_OPTIONS } from "@/constants/sortOptions";
 import {
   chipsStackSX,
@@ -59,19 +61,28 @@ export const MediaList = ({
   const [mediaTypeFilter, setMediaTypeFilter] = useState<
     "movie" | "tv" | "all"
   >("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const sortOptions =
     status === "wishlist"
       ? SORT_OPTIONS.filter((option) => option.value.startsWith("name-"))
       : SORT_OPTIONS;
-  const movieCount = items.filter((item) => item.media_type === "movie").length;
-  const tvShowCount = items.filter((item) => item.media_type === "tv").length;
+  const searchedItems = useMemo(
+    () => searchSavedMedia(items, searchQuery),
+    [items, searchQuery],
+  );
+  const movieCount = searchedItems.filter(
+    (item) => item.media_type === "movie",
+  ).length;
+  const tvShowCount = searchedItems.filter(
+    (item) => item.media_type === "tv",
+  ).length;
 
   const filteredItems = useMemo(
     () =>
       mediaTypeFilter === "all"
-        ? items
-        : items.filter((item) => item.media_type === mediaTypeFilter),
-    [items, mediaTypeFilter],
+        ? searchedItems
+        : searchedItems.filter((item) => item.media_type === mediaTypeFilter),
+    [searchedItems, mediaTypeFilter],
   );
 
   const sortedItems = useMemo(
@@ -112,6 +123,9 @@ export const MediaList = ({
         </Stack>
 
         <Stack direction="row" spacing={1} sx={layoutButtonsStackSX(isMobile)}>
+          {!isMobile && (
+            <CollectionSearch value={searchQuery} onChange={setSearchQuery} />
+          )}
           <TextField
             select
             label="Sort by"
@@ -140,10 +154,26 @@ export const MediaList = ({
             </ToggleButton>
           </ToggleButtonGroup>
         </Stack>
+
+        {isMobile && (
+          <CollectionSearch
+            alwaysExpanded
+            value={searchQuery}
+            onChange={setSearchQuery}
+            placeholder={
+              localization[status === "wishlist" ? "wishlist" : "collection"]
+                .searchPlaceholderMobile
+            }
+          />
+        )}
       </Stack>
 
       {sortedItems.length === 0 ? (
-        <Typography>{localization.collection.empty}</Typography>
+        <Typography>
+          {searchQuery.trim()
+            ? localization.collection.noResults
+            : localization.collection.empty}
+        </Typography>
       ) : layout === "grid" ? (
         <Stack
           spacing={{ xs: 1, sm: 3 }}
