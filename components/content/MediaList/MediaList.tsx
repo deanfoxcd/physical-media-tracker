@@ -29,6 +29,7 @@ import {
   layoutButtonsStackSX,
   sortLabelSX,
   toggleButtonSX,
+  toggleGroupSX,
 } from "./styles";
 
 interface MediaListProps {
@@ -128,6 +129,7 @@ export const MediaList = ({
           <ToggleButtonGroup
             value={layout}
             exclusive
+            sx={toggleGroupSX}
             onChange={(_, value) => value && onLayoutChange(value)}
           >
             <ToggleButton value="grid" sx={toggleButtonSX(isMobile)}>

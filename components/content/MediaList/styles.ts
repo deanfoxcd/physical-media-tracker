@@ -18,7 +18,12 @@ export const chipsSX: SxProps = { px: 1, py: 1.5 };
 export const layoutButtonsStackSX = (isMobile: boolean): SxProps | undefined =>
   isMobile ? { justifyContent: "space-between" } : undefined;
 
-export const sortLabelSX: SxProps = { minWidth: 220 };
+export const sortLabelSX: SxProps = {
+  minWidth: { xs: 0, sm: 220 },
+  flex: { xs: 1, sm: "none" },
+};
+
+export const toggleGroupSX: SxProps = { flexShrink: 0 };
 
 export const toggleButtonSX = (isMobile: boolean): SxProps => ({
   size: toggleButtonSize(isMobile),
