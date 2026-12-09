@@ -1,5 +1,6 @@
 import {
   InputAdornment,
+  Link,
   MenuItem,
   Stack,
   TextField,
@@ -28,6 +29,7 @@ interface MediaDetailsFormProps {
   title?: string;
   onDelete?: () => Promise<void> | void;
   deleteLabel?: string;
+  titleHref?: string;
 }
 
 export const MediaDetailsForm = ({
@@ -37,6 +39,7 @@ export const MediaDetailsForm = ({
   title,
   onDelete,
   deleteLabel = "Remove",
+  titleHref,
 }: MediaDetailsFormProps) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
@@ -70,7 +73,15 @@ export const MediaDetailsForm = ({
     <Stack component="form" onSubmit={handleSubmit(onSubmit)} spacing={2}>
       {title ? (
         <Stack direction="row" sx={headerStackSX}>
-          <Typography variant="h6">{title}</Typography>
+          <Typography variant="h6">
+            {titleHref ? (
+              <Link href={titleHref} target="_blank" rel="noopener noreferrer">
+                {title}
+              </Link>
+            ) : (
+              title
+            )}
+          </Typography>
           <ActionButton
             minor
             onClick={onCancel}

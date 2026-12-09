@@ -3,6 +3,7 @@ import { SavedMedia } from "@/types/media";
 import {
   Dialog,
   DialogContent,
+  Link,
   Stack,
   Typography,
   useMediaQuery,
@@ -96,9 +97,21 @@ export const SavedMediaDetails = ({
           <Stack spacing={3}>
             <Stack direction="row" sx={headerStackSX}>
               <Typography variant="h6">
-                {savedItem.media_type === "movie"
-                  ? savedItem.title
-                  : savedItem.name}
+                {savedItem.imdbId ? (
+                  <Link
+                    href={`https://www.imdb.com/title/${savedItem.imdbId}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {savedItem.media_type === "movie"
+                      ? savedItem.title
+                      : savedItem.name}
+                  </Link>
+                ) : savedItem.media_type === "movie" ? (
+                  savedItem.title
+                ) : (
+                  savedItem.name
+                )}
               </Typography>
               <ActionButton
                 minor

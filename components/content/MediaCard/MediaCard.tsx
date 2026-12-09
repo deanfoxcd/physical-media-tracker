@@ -63,6 +63,18 @@ export const MediaCard = ({
     setMoveToCollectionOpen(false);
   }
 
+  const title =
+    savedItem.media_type === "movie" ? savedItem.title : savedItem.name;
+  const titleSX = {
+    display: "-webkit-box",
+    WebkitLineClamp: 2,
+    WebkitBoxOrient: "vertical",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    height: "3em",
+    lineHeight: "1.5em",
+  } as const;
+
   const posterWidth = isSmallMobile ? 140 : isMobile ? 90 : 154;
   const posterHeight = isSmallMobile ? 210 : isMobile ? 135 : 231;
   const cardWidth = isSmallMobile ? 136 : isMobile ? 100 : 180;
@@ -94,26 +106,24 @@ export const MediaCard = ({
         )}
         {!isMobile && (
           <>
-            <Link
-              align="center"
-              href={imdbLink}
-              onClick={(e) => {
-                e.stopPropagation();
-              }}
-              sx={{
-                display: "-webkit-box",
-                WebkitLineClamp: 2,
-                WebkitBoxOrient: "vertical",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                height: "3em",
-                lineHeight: "1.5em",
-              }}
-            >
-              {savedItem.media_type === "movie"
-                ? savedItem.title
-                : savedItem.name}
-            </Link>
+            {savedItem.imdbId ? (
+              <Link
+                align="center"
+                href={imdbLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  e.stopPropagation();
+                }}
+                sx={titleSX}
+              >
+                {title}
+              </Link>
+            ) : (
+              <Typography align="center" sx={titleSX}>
+                {title}
+              </Typography>
+            )}
             <Stack
               direction="row"
               spacing={1}
@@ -154,6 +164,11 @@ export const MediaCard = ({
             }
             onDelete={handleRemoveFromWishlist}
             deleteLabel="Remove from Wishlist"
+            titleHref={
+              savedItem.imdbId
+                ? `https://www.imdb.com/title/${savedItem.imdbId}/`
+                : undefined
+            }
           />
         </DialogContent>
       </Dialog>

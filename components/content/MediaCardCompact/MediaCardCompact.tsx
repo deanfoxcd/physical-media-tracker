@@ -28,7 +28,9 @@ export const MediaCardCompact = ({
   onRemoved,
 }: MediaCardCompactProps) => {
   const dialogs = useSavedItemDialogs(savedItem, onUpdated);
-  const imdbLink = `https://www.imdb.com/title/${savedItem?.imdbId}/`;
+  const imdbLink = `https://www.imdb.com/title/${savedItem.imdbId}/`;
+  const title =
+    savedItem.media_type === "movie" ? savedItem.title : savedItem.name;
 
   return (
     <PaddedPaper>
@@ -52,11 +54,18 @@ export const MediaCardCompact = ({
         )}
 
         <Stack spacing={1} sx={nameIconStackSX}>
-          <Link href={imdbLink} onClick={(e) => e.stopPropagation()}>
-            {savedItem.media_type === "movie"
-              ? savedItem.title
-              : savedItem.name}
-          </Link>
+          {savedItem.imdbId ? (
+            <Link
+              href={imdbLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {title}
+            </Link>
+          ) : (
+            <Typography>{title}</Typography>
+          )}
 
           <Stack direction="row" spacing={1} sx={iconsStackSX}>
             {savedItem.media_type === "movie" ? <Movie /> : <LiveTv />}

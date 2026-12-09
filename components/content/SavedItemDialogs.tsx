@@ -67,6 +67,11 @@ export const SavedItemDialogs = ({
             }
             onDelete={handleRemoveFromWishlist}
             deleteLabel="Remove from Wishlist"
+            titleHref={
+              savedItem.imdbId
+                ? `https://www.imdb.com/title/${savedItem.imdbId}/`
+                : undefined
+            }
           />
         </DialogContent>
       </Dialog>
