@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { Box, Button, CircularProgress, Stack, TextField } from "@mui/material";
+import { Box, CircularProgress, Stack, TextField } from "@mui/material";
 import { SearchResultCard } from "../SearchResultCard/SearchResultCard";
 import localization from "@/locales/en";
 import { useMovieSearch } from "@/hooks/useSearch";
@@ -9,7 +9,13 @@ import { ActionButton } from "../../blocks/ActionButton";
 import { Header } from "../../blocks/Header/Header";
 import { useAuth } from "@/contexts/AuthContext";
 import { LoginPage } from "../LoginPage/LoginPage";
-import { loadingStackSX } from "./styles";
+import {
+  contentStackSX,
+  loadingStackSX,
+  searchButtonSX,
+  searchFieldSX,
+  searchRowSX,
+} from "./styles";
 
 interface SearchResultsPageProps {
   initialQuery: string;
@@ -43,19 +49,27 @@ export const SearchResultsPage = ({ initialQuery }: SearchResultsPageProps) => {
   return (
     <>
       <Header />
-      <Stack spacing={2}>
-        <TextField
-          label={localization.search.label}
-          variant="outlined"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && search()}
-        />
-        <Button variant="contained" onClick={() => search()} disabled={loading}>
-          {loading
-            ? localization.search.searchLoading
-            : localization.search.buttonText}
-        </Button>
+      <Stack spacing={2} sx={contentStackSX}>
+        <Stack sx={searchRowSX}>
+          <TextField
+            label={localization.search.label}
+            variant="outlined"
+            size="small"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && search()}
+            sx={searchFieldSX}
+          />
+          <ActionButton
+            onClick={() => search()}
+            disabled={loading}
+            sx={searchButtonSX}
+          >
+            {loading
+              ? localization.search.searchLoading
+              : localization.search.buttonText}
+          </ActionButton>
+        </Stack>
 
         {results.map((item) => (
           <Box key={item.id}>
