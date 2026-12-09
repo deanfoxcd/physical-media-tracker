@@ -28,9 +28,23 @@ const shared: ThemeOptions = {
     },
     MuiOutlinedInput: {
       styleOverrides: {
-        root: ({ theme }) => ({
-          backgroundColor: theme.palette.background.paper,
-        }),
+        root: ({ theme }) => {
+          // Light mode: unchanged from the original (card colour, browser autofill untouched)
+          if (theme.palette.mode === "light") {
+            return { backgroundColor: theme.palette.background.paper };
+          }
+          // Dark mode: inputs are darker than the card, and autofill matches
+          const inputBg = theme.palette.background.default;
+          return {
+            backgroundColor: inputBg,
+            "& input:-webkit-autofill": {
+              WebkitBoxShadow: `0 0 0 100px ${inputBg} inset`,
+              WebkitTextFillColor: theme.palette.text.primary,
+              caretColor: theme.palette.text.primary,
+              borderRadius: "inherit",
+            },
+          };
+        },
       },
     },
     MuiChip: {
